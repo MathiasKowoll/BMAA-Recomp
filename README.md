@@ -17,7 +17,7 @@ You build the port on your Mac from your own copy.
 - Apple's command line tools (`xcode-select --install`), `python3`.
 - FFmpeg and pkg-config, for the game's movies: `brew install ffmpeg pkg-config`.
 - Beside this folder, [Recomp-Framework](https://github.com/MathiasKowoll/Recomp-Framework) (branch
-  `mac32-ports`) and DecompRecomp, whose runtime the port uses.
+  `mac32-ports-upstream`) and DecompRecomp, whose runtime the port uses.
 
 ## Build and play
 
