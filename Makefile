@@ -26,8 +26,10 @@ endif
 # The translated code is compiled -O3 for Apple's processors (the framework's default is -O1): it is three quarters
 # of the render thread's time in play.
 OPT ?= -O3 -mcpu=apple-m1
+# -Wno-parentheses-equality: the translator writes each conditional jump as `if ((sf==of))`, and clang warned on
+# every one, thousands of lines per build.
 CFLAGS = $(OPT) -g -arch arm64 -mmacosx-version-min=$(MACOS_MIN) -Wno-unused-variable -Wno-unused-but-set-variable \
-         -Wno-deprecated-declarations -I$(M32)/runtime -DRT_M_CONST $(EXTRA_CFLAGS)
+         -Wno-deprecated-declarations -Wno-parentheses-equality -I$(M32)/runtime -DRT_M_CONST $(EXTRA_CFLAGS)
 # Profile-guided build of the translated code. `make dr PGO=gen BUILD=build-pgo` builds an instrumented game; play it
 # with LLVM_PROFILE_FILE=pgo/bmaa-%p.profraw and stop it with kill -TERM (the profile is written then);
 # `xcrun llvm-profdata merge -o pgo/bmaa.profdata pgo/*.profraw`; from then on the ordinary build uses pgo/bmaa.profdata
